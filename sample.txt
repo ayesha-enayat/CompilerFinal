@@ -1,0 +1,107 @@
+struct MyStruct {
+    num value;
+    void show() {
+    }
+};
+num main() {
+}
+
+#
+num main() {
+    num x;
+    x = 5;
+    give x;
+}
+
+num main() {
+}
+
+
+num main() {
+    num x;
+}
+
+
+num main() {
+    num i;
+    slide (i = 0; i < 10; i++) {
+        if (i == 5) {
+            give i;
+        }
+    }
+}
+
+#
+const num x = 10;
+enum MyEnum
+num main() {
+}
+
+#
+num main() {
+    flex arr[10];
+}
+
+#
+class MyClass {
+    public:
+        num data;
+};
+num main() {
+}
+
+#
+func num sum(num a, num b) {
+    give a + b;
+}
+num main() {
+    num result;
+    result = sum(3, 4);
+}
+
+#
+bool main() {
+    bool done;
+    done = true;
+    give done;
+}
+
+#
+struct Point {
+    public:
+        num x;
+        num y;
+        void set(num nx, num ny) {
+            x = nx;
+            y = ny;
+        }
+    private:
+        bool valid;
+};
+num main() {
+    Point p;
+    p.set(3, 4);
+}
+
+#
+class Counter {
+    private:
+        num count;
+    public:
+        void reset() {
+            count = 0;
+        }
+        void inc() {
+            count = count + 1;
+        }
+        num get() {
+            give count;
+        }
+};
+num main() {
+    Counter c;
+    c.reset();
+    c.inc();
+    num val;
+    val = c.get();
+}

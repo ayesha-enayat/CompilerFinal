@@ -1,0 +1,116 @@
+// Grammar Rules for Syntax Analyzer
+
+// Program Structure
+program _> definition int main () { MST } definition
+definition _> ε | header definition | name_space definition | dec_stmt_stmt_stmt definition | struct_def definition | class_dec_stmt_stmtlaration definition | func_st definition | operator_overload definition | enum_def definition | const_def definition
+
+// Struct Definitions
+struct_def _> struct ID { struct_body };
+struct_body _> ε | struct_member struct_body
+struct_member _> dec_stmt_stmt ; | method_def | AM :
+
+// Enum and Operators
+method_def _> func_def
+enum_def _> enum ID
+operator_overload _> RT operator OP ( para ) { MST }
+
+// Constants
+const_def _> const_qualifier DT ID = exp ;
+const_qualifier _> Const | Constexp
+
+// Main Body
+body _> ; | SST | { MST }
+MST _> ε | SST MST
+SST _> slide_st | dec_stmt_stmt | switch_st | if_else | Const | array_dec_stmt_stmtlaration | class_dec_stmt_stmtlaration | return_st | ID rest
+
+// Rest Statements
+rest _> = Assign_st | exp ;
+Assign_st _> ID RO Assign_op exp ;
+Assign_op _> C Assign | =
+
+// Parameters
+para _> ε | para1 para_lst
+para1 _> DT ID
+para-lst _> , para1 para_lst | ε
+
+// Expressions
+exp _> OE
+OE _> AE OE_
+OE_ _> || AE OE_ | ε
+AE _> RE2 AE_
+AE_ _> && RE2 AE_ | ε
+RE2 _> RE1 RE2_
+RE2' _> Ro2 RE1 RE2_ | ε
+RE1 _> E RE1_
+RE1_ _> Ro1 E RE1_ | ε
+E _> T E_
+E_ _> PM T E_ | ε
+T _> F T_
+T_ _> MDM F T_ | ε
+F _> ID | Const | ( exp ) | func-call-exp| array-access | object-access | this | * this | this _> ID | ! F
+
+// Variable dec_stmt_stmtlarations
+dec_stmt_stmt _> DT ID init list
+list _> , ID init list | ;
+init _> = exp | ε
+
+// Constants
+Const _> int_const | float_const | string_const | char_const | bool_const
+
+// Function Calls
+func_call _> func_target ( args );
+func_target _> ID | * ID | ID :: ID | ID _> ID
+func_call-expr _> func_target ( args )
+args _> ε | exp args_tail
+args_tail _> , exp args_tail | ε
+
+// Switch-Case
+switch_st _> switch ( cond ) { Case_list default_case_Case }
+Case_list _> Case_list_tail
+Case_list-tail _> Case_list_tail | ε
+Case _> Case Const : stmt_list
+default_case_Case _> default_case : stmt_list | ε
+
+// For-Loop
+slide_st _> for ( f1 ; f2 ; f3 ) f4
+f1 _> dec_stmt_stmt_or_Assign | ;
+dec_stmt_stmt_or_Assign _> dec_stmt_stmt | Assign
+f2 _> cond
+f3 _> inc_dec_stmt_stmt ID f3_tail | ID f3_tail | ε
+f3_tail _> inc_dec_stmt_stmt | Assign_op Exp | ε
+
+// If-Else
+if_else _> if ( cond ) body o_else
+o_else _> else body | ε
+
+// Conditions
+cond _> ID_const RO ID_const
+RO _> Ro1 | Ro2
+ID-const _> ID | Const
+
+// Arrays
+array_dec_stmt_stmtlaration _> flex BaseType ID array_suffix array_init ;
+array_suffix _> [ array_size ] array_suffix_tail
+array_suffix_tail _> ε | [ array_size ] array_suffix_tail
+
+// Classes
+class_dec_stmt_stmtlaration _> class ID inheritance { class_body };
+inheritance _> ε | : base_list;
+class_body _> access_section class_body_tail;
+access_section _> AM : members;
+
+// Objects
+object_dec_stmt_stmtlaration _> DT ID object_dec_stmt_stmtl_tail ;
+object_dec_stmt_stmtl_tail _> ε | ( param )
+
+// Static Members
+static_member _> static DT ID ;
+
+// name_space
+name_space _> name_space_def | name_space_usage | scope_resolution
+name_space_def _> name_space ID { name_space_body }
+name_space_body _> ε | name_space_member name_space_body_tail
+
+// Return Types
+RT _> BaseType array_suffix PointerTail | BaseType PointerTail
+PointerTail _> ε | * PointerTail

@@ -1,0 +1,63 @@
+// Grammar Rules for Syntax Analyzer
+
+// Rule format: Non-Terminal _> First Set | Follow Set | Notes
+
+program _> {header, name_space, dec, struct_def, class_declaration, func_st, operator_overload, enum_def, const_def, ε} | {$} // Starts program, ends with EOF
+
+definition _> {header, name_space, dec, struct_def, class_declaration, func_st, operator_overload, enum_def, const_def, ε} | {int main () {, $} // Before/after main()
+
+struct_def _> {struct} | {definition, $} // Struct declaration
+
+struct_body _> {dec, method_def, AM, ε} | {} } // Inside struct braces
+
+struct_member _> {dec, method_def, AM} | {DT, ID, AM, void, } } // Struct components
+
+method_def _> {func_def} | {DT, ID, AM, void, } } // Struct methods
+
+enum_def _> {enum} | {definition, $} // Enum declaration
+
+operator_overload _> {RT} | {definition, $} // Operator overloads
+
+const_def _> {Const, constexp} | {definition, $} // Const declarations
+
+body _> {;, {, SST} | {else, }, MST, $} // Statement blocks
+
+MST _> {SST, ε} | {} } // Main statement sequences
+
+SST _> {slide_st, Dec, switch-st, if-else, Const, array_declaration, class_declaration, return-st, ID} | {MST, } } // Single statements
+
+rest _> {=, exp} | {MST, } } // Variable assignments
+
+para _> {DT, ε} | {)} // Function parameters
+
+para1 _> {DT} | {,, )} // Parameter lists
+
+para-lst _> {,, ε} | {)} // Parameter separators
+
+exp _> {ID, Const, (, !, this} | {;, ), }, ]} // Expressions
+
+OE _> {(AE)} | {;, ), }, ]} // Logical OR
+
+OE_ _> {‖, ε} | {;, ), }, ]} // OR continuation
+
+AE _> {(RE2)} | {‖, ;, ), }, ]} // Logical AND
+
+AE_ _> {&&, ε} | {‖, ;, ), }, ]} // AND continuation
+
+RE2 _> {(RE1)} | {&&, ‖, ;, ), }, ]} // Relational ops (==, !=)
+
+RE2_ _> {Ro2, ε} | {&&, ‖, ;, ), }, ]} // Relational continuation
+
+RE1 _> {(E)} | {Ro2, &&, ‖, ;, ), }, ]} // Comparison ops (<, >, <=, >=)
+
+RE1_ _> {Ro1, ε} | {Ro2, &&, ‖, ;, ), }, ]} // Comparison continuation
+
+E _> {(T)} | {Ro1, Ro2, &&, ‖, ;, ), }, ]} // Add/Subtract
+
+E_ _> {PM, ε} | {Ro1, Ro2, &&, ‖, ;, ), }, ]} // PM continuation
+
+T _> {(F)} | {PM, Ro1, Ro2, &&, ‖, ;, ), }, ]} // Multiply/Divide/Mod
+
+T_ _> {MDM, ε} | {PM, Ro1, Ro2, &&, ‖, ;, ), }, ]} // MDM continuation
+
+F _> {ID, Const, (, !, this} | {MDM, PM, Ro1, Ro2, &&, ‖, ;, ), }, ]} // Atomic factors
